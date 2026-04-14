@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Бильярдный Клуб "Legends" | Турниры | Бар/Ресторан</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* LIGHT MODE (яркий режим) */
+        body.light-mode {
+            background: #f4f7fc;
+            color: #1a202c;
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.5);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        body.light-mode .logo {
+            background: linear-gradient(135deg, #b8860b, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        body.light-mode .nav-links a {
+            color: #2d3748;
+        }
+
+        body.light-mode .nav-links a:hover, 
+        body.light-mode .nav-links a.active {
+            color: #b8860b;
+            border-bottom: 2px solid #b8860b;
+        }
+
+        body.light-mode .hero {
+            background: linear-gradient(135deg, #e2e8f0, #ffffff);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        body.light-mode .hero h1 {
+            background: linear-gradient(135deg, #b8860b, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        body.light-mode .hero p {
+            color: #4a5568;
+        }
+
+        body.light-mode .feature-card,
+        body.light-mode .service-card,
+        body.light-mode .contact-info,
+        body.light-mode .contact-map,
+        body.light-mode .review-card,
+        body.light-mode .branch-card,
+        body.light-mode .tournament-info,
+        body.light-mode .menu-category,
+        body.light-mode #newReviewBlock {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+
+        /* Яркий режим для блока "Дополнительная информация" */
+        body.light-mode .tournament-info .extra-info-block,
+        body.light-mode .extra-info-block {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #2d3748;
+        }
+        body.light-mode .extra-info-block h3 {
+            color: #b8860b;
+        }
+        body.light-mode .extra-info-block p {
+            color: #2d3748;
+        }
+
+        body.light-mode .service-info h3,
+        body.light-mode .menu-category h3 {
+            color: #2d3748;
+        }
+
+        body.light-mode .price,
+        body.light-mode .menu-item-price {
+            color: #b8860b;
+        }
+
+        body.light-mode .btn {
+            background: #d4af37;
+            color: #1a202c;
+        }
+
+        body.light-mode .btn:hover {
+            background: #c4a22c;
+            box-shadow: 0 0 10px rgba(180, 130, 30, 0.4);
+        }
+
+        body.light-mode footer {
+            background: #e9eef3;
+            color: #2d3748;
+        }
+
+        body.light-mode input, 
+        body.light-mode textarea {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+        }
+
+        body.light-mode .burger span {
+            background-color: #b8860b;
+        }
+
+        /* DARK MODE (исходная тёмная тема) */
+        body {
+            background: #0a0f1e;
+            color: #eee;
+        }
+
+        header {
+            background: rgba(10, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 0.8rem 1.5rem;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #d4af37, #f5e56b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .burger span {
+            height: 3px;
+            width: 100%;
+            background-color: #d4af37;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            list-style: none;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 5px;
+        }
+
+        /* кнопка переключения темы (в хедере) */
+        .theme-toggle {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            border-radius: 40px;
+            padding: 6px 12px;
+            margin-left: 12px;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #d4af37;
+            backdrop-filter: blur(4px);
+        }
+        body.light-mode .theme-toggle {
+            background: #e9eef3;
+            color: #b8860b;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .page {
+            display: none;
+            padding: 110px 2rem 4rem;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 2.5rem 0;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            border-radius: 30px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #d4af37, #ffea8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-top: 0.8rem;
+            color: #bbb;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0f1e;
+            padding: 10px 26px;
+            margin-top: 1.2rem;
+            border-radius: 40px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #f5c542;
+            transform: scale(1.03);
+            box-shadow: 0 0 12px rgba(212,175,55,0.5);
+        }
+
+        .features {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: #111827;
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+            border: 1px solid #2d3748;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: #d4af37;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-img {
+            flex: 1;
+            background: url('https://img.freepik.com/premium-photo/russian-billiard-balls-cue-triangle-chalk-table-green-cloth-top-view_107210-64.jpg?semt=ais_hybrid&w=740&q=80') center/cover;
+            border-radius: 30px;
+            height: 280px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .services-grid-12 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background: #111827;
+            border-radius: 25px;
+            overflow: hidden;
+            transition: 0.3s;
+            border: 1px solid #2d3748;
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 1.3rem;
+        }
+
+        .price {
+            color: #d4af37;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-top: 0.4rem;
+        }
+
+        .contact-wrapper {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-map, .review-card, .branch-card {
+            background: #111827;
+            padding: 1.5rem;
+            border-radius: 25px;
+            flex: 1;
+            border: 1px solid #2d3748;
+            transition: 0.3s;
+        }
+
+        .contact-map {
+            padding: 1rem;
+        }
+
+        iframe {
+            width: 100%;
+            height: 280px;
+            border-radius: 20px;
+            border: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.8rem;
+            background: #070b14;
+            color: #aaa;
+            margin-top: 2.5rem;
+        }
+
+        .main-billiard-img {
+            width: 100%;
+            border-radius: 30px;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .rating {
+            color: #ffc107;
+            margin: 8px 0;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 12px;
+            border: none;
+            background: #1f2937;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #2d3748;
+        }
+        
+        .tournament-info {
+            background: #111827;
+            border-radius: 25px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid #d4af37;
+        }
+        
+        .tournament-detail {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .tournament-text {
+            flex: 1;
+        }
+        
+        .tournament-text p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .tournament-img {
+            flex: 1;
+        }
+        
+        .tournament-img img {
+            width: 100%;
+            border-radius: 25px;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .menu-category {
+            background: #111827;
+            border-radius: 20px;
+            padding: 1.2rem;
+            border: 1px solid #2d3748;
+        }
+        
+        .menu-category h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 0.5rem;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 0;
+            border-bottom: 1px dashed #2d3748;
+        }
+        
+        .menu-item-name {
+            font-weight: 500;
+        }
+        
+        .menu-item-price {
+            color: #d4af37;
+        }
+        
+        .bar-img {
+            width: 100%;
+            border-radius: 25px;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Стиль для блока дополнительной информации, чтобы он адаптировался к теме */
+        .extra-info-block {
+            background: #111827;
+            border-radius: 25px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border: 1px solid #d4af37;
+        }
+        .extra-info-block h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+        .extra-info-block p {
+            margin: 0.5rem 0;
+            color: #ddd;
+        }
+
+        @media (max-width: 850px) {
+            .burger {
+                display: flex;
+            }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 75%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 15, 30, 0.98);
+                backdrop-filter: blur(15px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                gap: 1.2rem;
+                padding: 2rem 1rem;
+                transition: left 0.3s ease-in-out;
+                border-right: 2px solid #d4af37;
+                z-index: 999;
+                box-shadow: 5px 0 20px rgba(0,0,0,0.6);
+            }
+            body.light-mode .nav-links {
+                background: rgba(245, 245, 245, 0.98);
+                border-right: 2px solid #b8860b;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+            .nav-links a {
+                font-size: 1.1rem;
+                white-space: normal;
+                padding: 0.5rem;
+                width: 100%;
+                text-align: center;
+            }
+            .logo {
+                font-size: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .page {
+                padding: 120px 1rem 2rem;
+            }
+            .burger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+            .burger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .burger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="logo">🎱 LEGENDS BILLIARD</div>
+        <div style="display: flex; align-items: center;">
+            <button class="theme-toggle" id="themeToggleBtn" aria-label="Сменить тему">🌓 Режим</button>
+            <div class="burger" id="burgerMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#" data-page="home" class="active">Главная</a></li>
+            <li><a href="#" data-page="about">О нас</a></li>
+            <li><a href="#" data-page="services">Услуги</a></li>
+            <li><a href="#" data-page="address">Адрес</a></li>
+            <li><a href="#" data-page="tournaments">Турниры</a></li>
+            <li><a href="#" data-page="bar">Бар/Ресторан</a></li>
+            <li><a href="#" data-page="contacts">Контакты</a></li>
+            <li><a href="#" data-page="reviews">Отзывы</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <!-- 1. ГЛАВНАЯ -->
+    <div id="home" class="page active-page">
+        <div class="container">
+            <div class="hero">
+                <h1>Бильярдный Клуб "Legends"</h1>
+                <p>Место, где рождаются чемпионы и лучшие партии!</p>
+                <button class="btn" id="bookBtnHome">Забронировать стол</button>
+            </div>
+            <div class="features">
+                <div class="feature-card"><h3>🎱 12 столов</h3><p>Американский пул, русский бильярд, снукер</p></div>
+                <div class="feature-card"><h3>🍻 Бар & Ресторан</h3><p>Широкий выбор напитков и закусок</p></div>
+                <div class="feature-card"><h3>🏆 Турниры</h3><p>Еженедельные соревнования с призами</p></div>
+            </div>
+            <div style="margin-top: 2.5rem; text-align: center;">
+                <img src="https://img.freepik.com/premium-photo/billiard-table-with-balls-cues-dark-room_107210-67.jpg?w=996" alt="Бильярдный стол" class="main-billiard-img" style="max-width:100%; border-radius:30px;">
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. О НАС -->
+    <div id="about" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">О нас</h2>
+            <div class="about-grid" style="margin-top: 2rem;">
+                <div class="about-text">
+                    <p style="font-size: 1.1rem; line-height: 1.5;">Бильярдный клуб "Legends" основан в 2015 году профессиональными игроками. У нас лучшие столы премиум-класса, профессиональное освещение и комфортная атмосфера. Мы проводим турниры, обучающие мастер-классы и индивидуальные занятия с тренерами.</p>
+                    <p style="margin-top: 1rem;">Наша миссия — сделать бильярд доступным и увлекательным для всех: от новичков до профессионалов. Качественный инвентарь, приятный сервис и уютный бар ждут вас каждый день с 12:00 до 05:00.</p>
+                    <p style="margin-top: 1rem;">⭐ Более 5000 довольных гостей<br>⭐ 10+ профессиональных столов<br>⭐ Бесплатный wi-fi и парковка</p>
+                </div>
+                <div class="about-img"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. УСЛУГИ — 12 КАРТОЧЕК -->
+    <div id="services" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">Наши услуги</h2>
+            <div class="services-grid-12">
+                <div class="service-card"><img src="https://www.luza.ru/upload/medialibrary/517/517bbc1aebf6f22bed007bcb721aaf58.jpg" alt="Пул"><div class="service-info"><h3>Аренда стола (Пул)</h3><p>Идеальные столы для американского пула. Час игры</p><div class="price">700сом/час</div></div></div>
+                <div class="service-card"><img src="https://semenovclub.ru/uploads/posts/2022-06/1656601653_vip2.jpg" alt="Русская пирамида"><div class="service-info"><h3>Русская пирамида</h3><p>Классический русский бильярд, профессиональные лузы</p><div class="price">650сом/час</div></div></div>
+                <div class="service-card"><img src="https://i.pinimg.com/736x/99/32/80/9932806ecd7cba88e0b28dd4550347fd.jpg" alt="Турниры"><div class="service-info"><h3>Еженедельные турниры</h3><p>Участие в турнирах с гарантированным призовым фондом</p><div class="price">от 1000сом</div></div></div>
+                <div class="service-card"><img src="https://static.tildacdn.com/tild3065-3935-4261-a533-653534393761/1-vip-zal-bilyardnog.jpg" alt="Барная карта"><div class="service-info"><h3>Бильярдный клуб "Классик"</h3><p>сохраняя лучшие традиции игры</p><div class="price">600сом/час</div></div></div>
+                <div class="service-card"><img src="https://static.tildacdn.com/tild3861-3162-4133-b963-376331613438/foto-bilyardnoy-mosk.jpg" alt="Индивидуальный тренер"><div class="service-info"><h3>Уроки с мастером спорта</h3><p>Индивидуальные занятия, постановка удара, тактика</p><div class="price">1500сом/час</div></div></div>
+                <div class="service-card"><img src="https://banifacy.ru/assets/images/bill/big/s_056.jpg" alt="VIP зал"><div class="service-info"><h3>VIP зал (отдельный)</h3><p>Приватная комната с диваном, караоке и столом премиум</p><div class="price">1500сом/час</div></div></div>
+                <div class="service-card"><img src="https://bar-vintage.ru/wp-content/uploads/2019/05/YUS_0001.jpg" alt="Аренда киев"><div class="service-info"><h3>Аренда киев и аксессуаров</h3><p>Профессиональные кии, мелки, треугольники в подарок</p><div class="price">500сом/час</div></div></div>
+                <div class="service-card"><img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/07/f8/88/d2/getlstd-property-photo.jpg?w=1200&h=-1&s=1" alt="Детские группы"><div class="service-info"><h3>Детская бильярдная школа</h3><p>Обучение детей от 7 лет, групповые занятия</p><div class="price">1000сом/занятие</div></div></div>
+                <div class="service-card"><img src="https://fabrika-start.ru/upload/resize_cache/webp/medialibrary/802/756_400_1/5jdjp22spy4lpxg8a4gxvpgstw8d04mj.webp" alt="Корпоративы"><div class="service-info"><h3>Корпоративные вечеринки</h3><p>Проведение турниров для компаний, кейтеринг</p><div class="price">Договорная</div></div></div>
+                <div class="service-card"><img src="https://www.riatbeer.ru/upload/medialibrary/e6c/8r9dp797nfxdeiugy0lz4mramwf0srsb.JPG" alt="Аренда зала на час"><div class="service-info"><h3>Аренда всего зала</h3><p>Закрытые мероприятия, дни рождения до 50 человек</p><div class="price">7000сом/час</div></div></div>
+                <div class="service-card"><img src="https://sanzarya.ru/getimg/content/gallery/728f5b8eb35f68cfeba0dfddb12c10f2.jpg" alt="Любительская лига"><div class="service-info"><h3>Любительская лига</h3><p>Регулярные игры с гандикапом, рейтинговая система</p><div class="price">5000сом/2часа</div></div></div>
+                <div class="service-card"><img src="https://raiskiy-bereg.ru/wp-content/uploads/2023/04/belard01.jpg" alt="Прокат столов по абонементу"><div class="service-info"><h3>Абонемент на месяц</h3><p>10 часов игры в любое время + 2 часа в подарок</p><div class="price">500сом/час</div></div></div>
+            </div>
+            <p style="text-align:center; margin-top:2rem; color:#aaa;">★ Более 12 видов услуг — выбирайте лучшее для игры и отдыха ★</p>
+        </div>
+    </div>
+
+    <!-- 4. АДРЕС -->
+    <div id="address" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">Наш адрес</h2>
+            <div class="contact-wrapper" style="margin-top: 2rem;">
+                <div class="contact-info">
+                    <h3>📍 Как нас найти</h3>
+                    <p style="font-size: 1.1rem; margin-top: 1rem;">г. Ош, ул. Абсамат Масалиева, <br>ТРЦ "Легенда", 3 этаж</p>
+                    <p>🕒 Режим работы: ежедневно с 12:00 до 02:00</p>
+                    <p>🚗 Бесплатная парковка для гостей клуба.</p>
+                    <button class="btn" id="routeBtnAdr">Проложить маршрут</button>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.0929!2d37.5794!3d55.7602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a28e2b9b4b5%3A0x6c9c7b2f8a9f2d!2z0JzQvtGB0LrQstCwLCDQoNC-0YHRgdC40Y8!5e0!3m2!1sru!2sru!4v1699881234567!5m2!1sru!2sru" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ТУРНИРЫ -->
+    <div id="tournaments" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">🏆 Турниры</h2>
+            <div class="tournament-info">
+                <div class="tournament-detail">
+                    <div class="tournament-text">
+                        <h3 style="color: #d4af37; font-size: 1.8rem;">Еженедельный турнир "Кубок Legends"</h3>
+                        <p><strong>📅 Время:</strong> Суббота, 19 апреля, 15:00.</p>
+                        <p><strong>📍 Место проведения:</strong> Legends Billiard Club, основной зал.</p>
+                        <p><strong>🎱 Вступительный взнос:</strong> 1000 сом.</p>
+                        <p><strong>💰 Призовой фонд:</strong> 50 000 сом + ценные призы </p>
+                        <p><strong>📋 Условия:</strong> 1. Американский пул (8 шаров). 2. Олимпийская система. 3. Каждому участнику даётся 2 кия, максимум 32 участника. 4. Возраст 18+.</p>
+                        <p><strong>🎁 Главный приз:</strong> 25 000 сом + Кубок + сертификат</p>
+                        <p><strong>🥈 2-е место:</strong> 15 000 сом</p>
+                        <p><strong>🥉 3-е место:</strong> 10 000 сом</p>
+                        <button class="btn" id="registerTournamentBtn">Турнирге катталуу</button>
+                    </div>
+                    <div class="tournament-img">
+                        <img src="https://avatars.mds.yandex.net/get-altay/4344240/2a00000178b53b67b2f42c081fe5f880a7ee/L_height" alt="Бильярд турнири">
+                    </div>
+                </div>
+            </div>
+            <!-- "Дополнительная информация" блогу - эми эки темада иштейт -->
+            <div class="extra-info-block">
+                <h3>📌 Дополнительная информация</h3>
+                <p>✔️ Для участия в турнире необходима предварительная регистрация. Регистрация проводится до 14:00 в субботу.</p>
+                <p>✔️ Для всех участников — специальное меню со скидкой 15%.</p>
+                <p>✔️ Во время турнира будет организована трансляция на мониторах.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. БАР / РЕСТОРАН -->
+    <div id="bar" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">🍻 Бар & Ресторан</h2>
+            <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/18/2a/c9/5c/bar-and-the-library.jpg?w=900&h=500&s=1" alt="Бар" class="bar-img">
+            <div class="menu-grid">
+                <div class="menu-category"><h3>🍹 Напитки</h3><div class="menu-item"><span class="menu-item-name">Кока-Кола / Спрайт / Фанта</span><span class="menu-item-price">120 сом</span></div><div class="menu-item"><span class="menu-item-name">Минеральная вода (0.5л/1л)</span><span class="menu-item-price">80 сом/100сом</span></div><div class="menu-item"><span class="menu-item-name">Морс / Лимонад</span><span class="menu-item-price">150 сом</span></div><div class="menu-item"><span class="menu-item-name">Свежевыжатый сок</span><span class="menu-item-price">180 сом</span></div><div class="menu-item"><span class="menu-item-name">Энергетик</span><span class="menu-item-price">160 сом</span></div></div>
+                <div class="menu-category"><h3>🍽 Фастфуды</h3><div class="menu-item"><span class="menu-item-name">Стрипсы (8шт)</span><span class="menu-item-price">350 сом</span></div><div class="menu-item"><span class="menu-item-name">Сырные палочки (8шт)</span><span class="menu-item-price">280 сом</span></div><div class="menu-item"><span class="menu-item-name">Картошка фри</span><span class="menu-item-price">180 сом</span></div><div class="menu-item"><span class="menu-item-name">Бургер "Legends"</span><span class="menu-item-price">450 сом</span></div><div class="menu-item"><span class="menu-item-name">Пицца "Маргарита"</span><span class="menu-item-price">380 сом</span></div></div>
+                <div class="menu-category"><h3>🥗 Салаты и блюда</h3><div class="menu-item"><span class="menu-item-name">Цезарь с курицей</span><span class="menu-item-price">400 сом</span></div><div class="menu-item"><span class="menu-item-name">Греческий салат</span><span class="menu-item-price">450 сом</span></div><div class="menu-item"><span class="menu-item-name">Паста в сливочном соусе</span><span class="menu-item-price">650 сом</span></div><div class="menu-item"><span class="menu-item-name">Мясо с овощами</span><span class="menu-item-price">950 сом</span></div><div class="menu-item"><span class="menu-item-name">Фирменный стейк</span><span class="menu-item-price">1500 сом</span></div></div>
+            </div>
+            <p style="text-align:center; margin-top:2rem; color:#aaa;">★ Всё вместе с игрой в бильярд 🎱 ★</p>
+        </div>
+    </div>
+
+    <!-- 7. КОНТАКТЫ -->
+    <div id="contacts" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">Контакты</h2>
+            <div class="contact-wrapper" style="margin-top: 2rem;">
+                <div class="contact-info"><h3>📞 Свяжитесь с нами</h3><p>📱 Телефон: <strong>+996 709 499 845</strong></p><p>📧 Email: <strong>info@legendsbilliard.ru</strong></p><p>💬 Telegram: <strong>@legends_billiard</strong></p><p>📸 Instagram: <strong>@legends_billiard_club</strong></p><hr><h3>⏰ Время работы</h3><p>Ежедневно с 12:00 до 02:00</p><button class="btn" id="callBtnCont">Позвонить сейчас</button></div>
+                <div class="contact-info"><h3>📝 Отправить сообщение</h3><input type="text" id="nameInput" placeholder="Ваше имя"><input type="text" id="phoneInput" placeholder="Телефон"><textarea id="messageInput" placeholder="Ваше сообщение..."></textarea><button class="btn" id="sendMsgBtn" style="width:100%;">Отправить сообщение</button><p id="formFeedback" style="margin-top:10px; font-size:0.9rem;"></p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. ОТЗЫВЫ -->
+    <div id="reviews" class="page">
+        <div class="container">
+            <h2 style="font-size: 2.2rem; border-left: 6px solid #d4af37; padding-left: 1rem;">Отзывы гостей</h2>
+            <div id="allReviewsContainer" class="reviews-container"></div>
+            <div style="text-align:center; margin-top:2rem;"><button class="btn" id="addReviewBtn" style="background:#2d3748; color:#d4af37;">✍️ Оставить свой отзыв</button></div>
+            <div id="newReviewBlock" style="margin-top:1.5rem; display:none; background: #111827; padding: 1.5rem; border-radius: 25px;"><input type="text" id="reviewName" placeholder="Ваше имя" style="background:#1f2937;"><textarea id="reviewText" rows="3" placeholder="Ваш отзыв..."></textarea><div style="display: flex; gap: 10px; justify-content: flex-end;"><button id="cancelReviewBtn" class="btn" style="background: #4a5568;">Отмена</button><button id="submitReviewBtn" class="btn">Добавить отзыв</button></div></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>©️ 2026 Бильярдный клуб "Legends" — Лучший бильярд, турниры, бар и ресторан в одном месте!</p>
+    <div class="footer-icons">
+        <span>🏆</span> <span>🍻</span> <span>🎱</span> <span>📍 Ош, ТРЦ Легенда</span> <span>📞 +996 709 499 845</span>
+    </div>
+    <p style="font-size: 0.75rem; margin-top: 0.6rem;"> <h4>Играйте с удовольствием, побеждайте в стиле Legends</h4></p>
+</footer>
+
+<script>
+    // --- ТЕМНАЯ / СВЕТЛАЯ ТЕМА (ЯРКИЙ РЕЖИМ) ---
+    const themeBtn = document.getElementById('themeToggleBtn');
+    function setTheme(theme) {
+        if (theme === 'light') {
+            document.body.classList.add('light-mode');
+            localStorage.setItem('legends_theme', 'light');
+            if(themeBtn) themeBtn.innerHTML = '🌙';
+        } else {
+            document.body.classList.remove('light-mode');
+            localStorage.setItem('legends_theme', 'dark');
+            if(themeBtn) themeBtn.innerHTML = '☀️';
+        }
+    }
+    const savedTheme = localStorage.getItem('legends_theme');
+    if (savedTheme === 'light') setTheme('light');
+    else setTheme('dark');
+    if(themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const isLight = document.body.classList.contains('light-mode');
+            if(isLight) setTheme('dark');
+            else setTheme('light');
+        });
+    }
+
+    // Burger menu logic
+    const burger = document.getElementById('burgerMenu');
+    const navLinksEl = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        navLinksEl.classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('active');
+            navLinksEl.classList.remove('active');
+        });
+    });
+
+    // NAVIGATION PAGES
+    const pages = document.querySelectorAll('.page');
+    const navLinksA = document.querySelectorAll('.nav-links a');
+    function showPage(pageId) {
+        pages.forEach(page => {
+            page.classList.remove('active-page');
+            if(page.id === pageId) page.classList.add('active-page');
+        });
+        navLinksA.forEach(link => {
+            link.classList.remove('active');
+            if(link.getAttribute('data-page') === pageId) link.classList.add('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    navLinksA.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const pageId = link.getAttribute('data-page');
+            showPage(pageId);
+        });
+    });
+    
+    document.getElementById('bookBtnHome')?.addEventListener('click', () => showPage('contacts'));
+    document.getElementById('routeBtnAdr')?.addEventListener('click', () => window.open('https://maps.google.com/?q=Ош+ТРЦ+Легенда', '_blank'));
+    document.getElementById('callBtnCont')?.addEventListener('click', () => window.location.href = 'tel:+996709499845');
+    document.getElementById('registerTournamentBtn')?.addEventListener('click', () => alert("Турнирге катталуу үчүн +996 709 499 845 номерине чалыңыз!"));
+    
+    document.getElementById('sendMsgBtn')?.addEventListener('click', () => {
+        const name = document.getElementById('nameInput').value.trim();
+        const phone = document.getElementById('phoneInput').value.trim();
+        const feedback = document.getElementById('formFeedback');
+        if(!name || !phone) {
+            feedback.innerHTML = "❌ Заполните имя и телефон!";
+            feedback.style.color = "#ffaa66";
+            setTimeout(() => feedback.innerHTML = "", 2500);
+        } else {
+            feedback.innerHTML = `✅ Спасибо, ${name}! Мы свяжемся с вами.`;
+            feedback.style.color = "#d4af37";
+            alert("Сообщение отправлено");
+            document.getElementById('nameInput').value = '';
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('messageInput').value = '';
+            setTimeout(() => feedback.innerHTML = "", 3000);
+        }
+    });
+
+    // REVIEWS
+    const defaultReviews = [
+        { name: "Бердибеков", text: "Отличный клуб! Столы ровные, кий в идеале. Тренер Алексей помог поставить удар за одно занятие. Обязательно вернусь!", rating: 5 },
+        { name: "Суранов Арген", text: "Были с друзьями, заказывали коктейли и кальян. Атмосфера топ, персонал вежливый. Спасибо за вечер!", rating: 5 },
+        { name: "Денис Курманбеков", text: "Хороший клуб, но в субботу вечером много народу, лучше бронировать заранее. В остальном всё супер!", rating: 4 },
+        { name: "Кыргызбаева Бекмырза", text: "Привела сына на занятие к Марии Дымовой, он в восторге! Очень комфортно для гостей. Рекомендую.", rating: 5 },
+        { name: "Мирлан + команда", text: "Играли в турнире \"Кубок Legends\" — организация на высоте, судьи справедливые, призы классные!", rating: 5 },
+        { name: "Байбол", text: "Лучший бильярд в городе. Часто хожу одна, очень уютно и безопасно. Бармен делает вкусные мохито.", rating: 5 }
+    ];
+    let reviewsArray = [];
+    function loadReviewsFromStorage() {
+        const stored = localStorage.getItem('legends_reviews');
+        if(stored) reviewsArray = JSON.parse(stored);
+        else reviewsArray = [...defaultReviews];
+    }
+    function saveReviewsToStorage() { localStorage.setItem('legends_reviews', JSON.stringify(reviewsArray)); }
+    function escapeHtml(str) { if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m === '&') return '&amp;'; if(m === '<') return '&lt;'; if(m === '>') return '&gt;'; return m;}); }
+    function renderAllReviews() {
+        const container = document.getElementById('allReviewsContainer');
+        if(!container) return;
+        container.innerHTML = '';
+        [...reviewsArray].reverse().forEach(review => {
+            const card = document.createElement('div'); card.className = 'review-card';
+            let stars = ''; for(let i=0;i<5;i++) stars += (i<review.rating)?'★':'☆';
+            card.innerHTML = `<div class="rating">${stars}</div><h3>${escapeHtml(review.name)}</h3><p>${escapeHtml(review.text)}</p><small style="color:#aaa; font-size:0.7rem;">⭐ Постоянный гость</small>`;
+            container.appendChild(card);
+        });
+    }
+    function addNewReview(name, text) {
+        if(!name.trim() || !text.trim()) return false;
+        reviewsArray.push({ name: name.trim(), text: text.trim(), rating: 5 });
+        saveReviewsToStorage(); renderAllReviews(); return true;
+    }
+    loadReviewsFromStorage(); renderAllReviews();
+    const addReviewBtn = document.getElementById('addReviewBtn');
+    const newReviewBlock = document.getElementById('newReviewBlock');
+    const cancelReviewBtn = document.getElementById('cancelReviewBtn');
+    const submitReviewBtn = document.getElementById('submitReviewBtn');
+    const reviewNameInput = document.getElementById('reviewName');
+    const reviewTextInput = document.getElementById('reviewText');
+    if(addReviewBtn) addReviewBtn.addEventListener('click', () => { newReviewBlock.style.display = 'block'; if(reviewNameInput) reviewNameInput.value = ''; if(reviewTextInput) reviewTextInput.value = ''; });
+    if(cancelReviewBtn) cancelReviewBtn.addEventListener('click', () => { newReviewBlock.style.display = 'none'; });
+    if(submitReviewBtn) submitReviewBtn.addEventListener('click', () => { const name = reviewNameInput?.value.trim(); const text = reviewTextInput?.value.trim(); if(!name || !text) { alert("Пожалуйста, введите имя и текст отзыва!"); return; } addNewReview(name, text); newReviewBlock.style.display = 'none'; alert("Спасибо за ваш отзыв!"); });
+</script>
+<script src="https://code.jivo.ru/widget/psRz4IBsYa" async></script> 
+
+</body>
+</html>
